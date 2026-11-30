@@ -282,7 +282,8 @@ function BankAccountsTab() {
   )
 }
 
-const FX_CURRENCY_LABELS: Record<ClientFxCurrency, string> = { EUR: 'EUR → MUR', USD: 'USD → MUR', GBP: 'GBP → MUR' }
+const emptyRateInputs = (): Record<ClientFxCurrency, string> =>
+  Object.fromEntries(CLIENT_FX_CURRENCIES.map((c) => [c, ''])) as Record<ClientFxCurrency, string>
 
 /**
  * Matches V1's own "Taux de change" section exactly (spec: user request, not the build brief —
@@ -298,7 +299,7 @@ function FxRateSection({ settings }: { settings: AppSettings }) {
   const updateSettings = useUpdateAppSettings()
 
   const [apiKeyInput, setApiKeyInput] = useState(settings.exchangerate_api_key ?? '')
-  const [rateInputs, setRateInputs] = useState<Record<ClientFxCurrency, string>>({ EUR: '', USD: '', GBP: '' })
+  const [rateInputs, setRateInputs] = useState<Record<ClientFxCurrency, string>>(emptyRateInputs)
   const [testing, setTesting] = useState(false)
 
   // Seed the rate fields once from whatever's already in fx_rates for today, without fighting
@@ -309,11 +310,11 @@ function FxRateSection({ settings }: { settings: AppSettings }) {
   useEffect(() => {
     if (seededRates.current || loadingRates) return
     seededRates.current = true
-    setRateInputs({
-      EUR: todayRates?.EUR != null ? String(todayRates.EUR) : '',
-      USD: todayRates?.USD != null ? String(todayRates.USD) : '',
-      GBP: todayRates?.GBP != null ? String(todayRates.GBP) : '',
-    })
+    setRateInputs(
+      Object.fromEntries(
+        CLIENT_FX_CURRENCIES.map((c) => [c, todayRates?.[c] != null ? String(todayRates[c]) : '']),
+      ) as Record<ClientFxCurrency, string>,
+    )
   }, [todayRates, loadingRates])
 
   const handleTest = async () => {
@@ -324,7 +325,9 @@ function FxRateSection({ settings }: { settings: AppSettings }) {
     setTesting(true)
     try {
       const rates = await fetchClientExchangeRates(apiKeyInput.trim())
-      setRateInputs({ EUR: String(rates.EUR), USD: String(rates.USD), GBP: String(rates.GBP) })
+      setRateInputs(
+        Object.fromEntries(CLIENT_FX_CURRENCIES.map((c) => [c, String(rates[c])])) as Record<ClientFxCurrency, string>,
+      )
       await Promise.all([
         updateSettings.mutateAsync({ exchangerate_api_key: apiKeyInput.trim() }),
         saveFxRates.mutateAsync(rates),
@@ -368,10 +371,10 @@ function FxRateSection({ settings }: { settings: AppSettings }) {
         </Button>
       </div>
 
-      <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
+      <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3 lg:grid-cols-5">
         {CLIENT_FX_CURRENCIES.map((currency) => (
           <div key={currency}>
-            <label htmlFor={`fx_rate_${currency}`} className="mb-1 block text-sm font-medium text-slate">{FX_CURRENCY_LABELS[currency]}</label>
+            <label htmlFor={`fx_rate_${currency}`} className="mb-1 block text-sm font-medium text-slate">{currency} → MUR</label>
             <NumberInput
               id={`fx_rate_${currency}`}
               decimals={6}

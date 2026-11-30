@@ -9,7 +9,7 @@ import { validateIdentifier, type IdentifierTypeValue } from '@/lib/validators'
 import { useCountryRules, useBankAccounts, resolveCountryDefaults } from '@/features/reference/api'
 import { clientSchema, type ClientFormValues } from './schema'
 
-const CURRENCIES = ['EUR', 'USD', 'GBP', 'ZAR', 'CAD', 'MUR']
+const CURRENCIES = ['EUR', 'USD', 'GBP', 'CHF', 'ZAR', 'CAD', 'MUR']
 
 interface ClientFormProps {
   defaultValues?: Partial<ClientFormValues>

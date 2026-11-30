@@ -30,7 +30,7 @@ import { formatMoney } from '@/lib/format'
 import { getErrorMessage } from '@/lib/errors'
 import { useQuote, useSaveQuoteDraft, useIssueQuote, useDeleteQuote } from './api'
 
-const CURRENCIES = ['MUR', 'EUR', 'USD', 'GBP', 'ZAR', 'CAD']
+const CURRENCIES = ['MUR', 'EUR', 'USD', 'GBP', 'CHF', 'ZAR', 'CAD']
 
 function addDays(date: string, days: number): string {
   const d = new Date(date)

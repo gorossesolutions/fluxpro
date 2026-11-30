@@ -31,7 +31,7 @@ import { getErrorMessage } from '@/lib/errors'
 import { useInvoice, useIssueInvoice, useSaveInvoiceDraft, useDeleteInvoiceDraft } from './api'
 import { PAYMENT_TERMS_PRESETS, addDays } from './paymentTerms'
 
-const CURRENCIES = ['MUR', 'EUR', 'USD', 'GBP', 'ZAR', 'CAD']
+const CURRENCIES = ['MUR', 'EUR', 'USD', 'GBP', 'CHF', 'ZAR', 'CAD']
 
 export function InvoiceEditorPage() {
   const { id } = useParams<{ id: string }>()

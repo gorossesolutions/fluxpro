@@ -10,7 +10,7 @@ import { getErrorMessage } from '@/lib/errors'
 import { useCreateClient, type Client } from './api'
 import { clientQuickCreateSchema, type ClientQuickCreateValues } from './schema'
 
-const CURRENCIES = ['EUR', 'USD', 'GBP', 'ZAR', 'CAD', 'MUR']
+const CURRENCIES = ['EUR', 'USD', 'GBP', 'CHF', 'ZAR', 'CAD', 'MUR']
 const FORM_ID = 'client-quick-create-form'
 
 interface ClientQuickCreateModalProps {

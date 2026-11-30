@@ -13,7 +13,7 @@ import { createSupabaseAdmin } from '../_shared/supabaseAdmin.ts'
 
 // Matches the CURRENCIES constant repeated across InvoiceEditorPage/QuoteEditorPage/ExpenseForm
 // — every currency the app lets a user pick, MUR excluded since it's the identity rate.
-const TRACKED_CURRENCIES = ['EUR', 'USD', 'GBP', 'ZAR', 'CAD']
+const TRACKED_CURRENCIES = ['EUR', 'USD', 'GBP', 'CHF', 'ZAR', 'CAD']
 
 interface FetchedRate {
   baseCurrency: string

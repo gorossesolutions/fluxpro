@@ -242,15 +242,16 @@ export function useApplyDensity() {
   }, [density])
 }
 
-/** Matches V1's own "Taux de change" widget exactly (EUR/USD/GBP only) — a deliberately
+/** Started from V1's own "Taux de change" widget (EUR/USD/GBP), extended with CHF and ZAR for
+ * clients billed in those currencies — a deliberately
  * simpler, client-side alternative to the fx-snapshot Edge Function (0010_...): the user's own
  * ExchangeRate-API key lives in app_settings and every fetch happens straight from the
  * browser, no server involved. Both mechanisms write into the same fx_rates table that
  * resolveFxRate() reads from, so either one (or both) keeps invoice/quote FX resolution fed. */
-export const CLIENT_FX_CURRENCIES = ['EUR', 'USD', 'GBP'] as const
+export const CLIENT_FX_CURRENCIES = ['EUR', 'USD', 'GBP', 'CHF', 'ZAR'] as const
 export type ClientFxCurrency = (typeof CLIENT_FX_CURRENCIES)[number]
 
-/** Three plain GETs (v6.exchangerate-api.com/v6/{key}/latest/{base}), one per tracked
+/** One plain GET (v6.exchangerate-api.com/v6/{key}/latest/{base}) per tracked
  * currency — same shape of call the fx-snapshot Edge Function makes server-side, just run
  * here instead. Throws with a message safe to show directly in a toast (never leaks the key
  * itself back into an error string). */
@@ -312,7 +313,7 @@ export function useSaveFxRates() {
   })
 }
 
-/** Runs once per authenticated session (mounted in AppLayout): if today's EUR/USD/GBP → MUR
+/** Runs once per authenticated session (mounted in AppLayout): if today's CLIENT_FX_CURRENCIES → MUR
  * rates aren't in fx_rates yet and an API key is configured, fetches and saves them silently —
  * so resolveFxRate() has a same-day rate to offer whether or not anyone visits Paramètres first.
  * This only keeps the *source* data fresh; invoice/quote issuance still freezes whatever rate

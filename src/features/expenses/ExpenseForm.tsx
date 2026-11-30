@@ -9,7 +9,7 @@ import { Switch } from '@/components/ui/Switch'
 import { useExpenseCategories } from './api'
 import { expenseSchema, type ExpenseFormValues } from './schema'
 
-const CURRENCIES = ['MUR', 'EUR', 'USD', 'GBP', 'ZAR', 'CAD']
+const CURRENCIES = ['MUR', 'EUR', 'USD', 'GBP', 'CHF', 'ZAR', 'CAD']
 
 const RECURRENCE_LABELS: Record<string, string> = {
   none: 'Aucune',

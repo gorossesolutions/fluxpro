@@ -5,6 +5,7 @@ const CURRENCY_SYMBOLS: Record<string, string> = {
   EUR: '€',
   USD: '$',
   GBP: '£',
+  CHF: 'CHF',
   ZAR: 'R',
   CAD: '$',
 }

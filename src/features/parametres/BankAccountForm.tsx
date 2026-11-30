@@ -4,7 +4,7 @@ import { Input } from '@/components/ui/Input'
 import { Select } from '@/components/ui/Select'
 import { bankAccountSchema, type BankAccountFormValues } from './schema'
 
-const CURRENCIES = ['MUR', 'EUR', 'USD', 'GBP', 'ZAR', 'CAD']
+const CURRENCIES = ['MUR', 'EUR', 'USD', 'GBP', 'CHF', 'ZAR', 'CAD']
 
 interface BankAccountFormProps {
   defaultValues?: Partial<BankAccountFormValues>
